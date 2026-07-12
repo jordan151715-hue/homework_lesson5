@@ -4,9 +4,13 @@ from selenium.webdriver.common.by import By
 
 def test_multiple_elements():
     driver = webdriver.Chrome()
+
+    driver.implicitly_wait(5)
+
     driver.get("https://httpbin.org/links/10")
 
     links = driver.find_elements(By.TAG_NAME, "a")
+
     assert len(links) == 9
 
     for link in links:
